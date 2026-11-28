@@ -49,6 +49,16 @@ input:focus,textarea:focus{border-color:var(--tinta)}
 .opt input{margin:0;accent-color:var(--tinta)}
 .opt.on{border-color:var(--tinta);background:var(--tinta);color:var(--papir)}
 .opt.on input{accent-color:var(--luk)}
+.kart{display:flex;flex-direction:column;gap:4px}
+.kart.sa{flex:1 1 100%}
+.tri{display:flex;gap:3px}
+.kart img{flex:1 1 0;min-width:0;width:100%;height:200px;object-fit:cover;display:block}
+.kart.pola{flex:1 1 calc(50% - 4px)}
+.kart.pola img{height:150px}
+.izvor{font-size:12px;opacity:.6;margin-top:6px}
+.kart.sa .opt{width:100%}
+.pin{font-size:13px;color:var(--tinta);opacity:.7;padding-left:2px}
+.pin:hover{opacity:1}
 .nav{position:fixed;left:0;right:0;bottom:0;background:var(--bijelo);border-top:1px solid var(--crta);padding:11px 0;z-index:20}
 .navin{display:flex;gap:10px;align-items:center;justify-content:space-between}
 button{font:500 15px var(--font);padding:12px 22px;cursor:pointer;border:1px solid transparent;border-radius:0}
@@ -96,7 +106,7 @@ footer{padding:18px 0 26px;color:var(--siva);font-size:13px}
 const ACCESS_KEY = "ea00d9db-1da0-4b4d-9f1c-f055ccf46ee9";
 const SEND_TO = "jerko@normaarch.com";
 const KEY = "norma_upitnik_interijer_v1_hr";
-const U = {"step": "Korak %1 od %2", "saved": "Sačuvano na ovom uređaju", "next": "Dalje", "back": "Nazad", "review": "Pregled odgovora", "start": "Počnite", "cont": "Nastavite gdje ste stali", "reset": "Počnite iznova", "reset2": "Obrisati sve upisano? Kliknite još jednom", "required": "Ovo polje je potrebno.", "answered": "Odgovoreno %1 od %2 pitanja. Provjerite i pošaljite.", "consent": "Potvrđujem da su podaci točni. Ako se nešto promijeni, javit ću pisanim putem.", "needconsent": "Potvrdite kvačicu ispod pregleda pa pošaljite.", "send": "Pošaljite upitnik", "sending": "Šaljem…", "dl": "Preuzmite kopiju", "backq": "Nazad na pitanja", "when": "Popunjeno:", "file": "Upitnik", "failed": "Slanje nije uspjelo. Kliknite „Preuzmite kopiju“ i pošaljite datoteku na %1 ili nas nazovite.", "sent": "Upitnik je poslan", "sent2": "Hvala. Pregledat ćemo odgovore i javiti se s ponudom.", "sent3": "Ako imate papire, nacrte, fotografije ili slike koje Vam se sviđaju, pošaljite ih na %1.", "intro1": "Na temelju Vaših odgovora pripremamo ponudu s cijenom i rokovima. Ništa Vas ne obvezuje.", "intro2": "Treba Vam 10-ak minuta. Većina pitanja je na klik, a uz svako možete dopisati napomenu. Gdje niste sigurni, preskočite ili odaberite „Predložite vi“. Odgovori se sami čuvaju na ovom uređaju, pa možete stati i nastaviti kasnije, a gumbom „Spremi za kasnije“ dobijete poveznicu za nastavak i na drugom uređaju.", "later": "Spremi za kasnije", "laterT": "Odgovori su spremljeni na ovom uređaju i ostaju dok upitnik ne pošaljete. Za nastavak na drugom uređaju, ili ako se preglednik obriše, sačuvajte ovu poveznicu:", "copy": "Kopirajte poveznicu", "copied": "Kopirano", "mailme": "Pošaljite je sebi mailom", "mailsub": "Norma Studio – nastavak upitnika", "close": "Zatvori", "addnote": "+ Napomena", "notepl": "Napomena uz ovo pitanje", "notelabel": "Napomena", "loaded": "Učitani su Vaši spremljeni odgovori. Nastavite gdje ste stali."};
+const U = {"step": "Korak %1 od %2", "saved": "Sačuvano na ovom uređaju", "next": "Dalje", "back": "Nazad", "review": "Pregled odgovora", "start": "Počnite", "cont": "Nastavite gdje ste stali", "reset": "Počnite iznova", "reset2": "Obrisati sve upisano? Kliknite još jednom", "required": "Ovo polje je potrebno.", "answered": "Odgovoreno %1 od %2 pitanja. Provjerite i pošaljite.", "consent": "Potvrđujem da su podaci točni. Ako se nešto promijeni, javit ću pisanim putem.", "needconsent": "Potvrdite kvačicu ispod pregleda pa pošaljite.", "send": "Pošaljite upitnik", "sending": "Šaljem…", "dl": "Preuzmite kopiju", "backq": "Nazad na pitanja", "when": "Popunjeno:", "file": "Upitnik", "failed": "Slanje nije uspjelo. Kliknite „Preuzmite kopiju“ i pošaljite datoteku na %1 ili nas nazovite.", "sent": "Upitnik je poslan", "sent2": "Hvala. Pregledat ćemo odgovore i javiti se s ponudom.", "sent3": "Ako imate papire, nacrte, fotografije ili slike koje Vam se sviđaju, pošaljite ih na %1.", "intro1": "Na temelju Vaših odgovora pripremamo ponudu s cijenom i rokovima. Ništa Vas ne obvezuje.", "intro2": "Treba Vam 10-ak minuta. Većina pitanja je na klik, a uz svako možete dopisati napomenu. Gdje niste sigurni, preskočite ili odaberite „Predložite vi“. Odgovori se sami čuvaju na ovom uređaju, pa možete stati i nastaviti kasnije, a gumbom „Spremi za kasnije“ dobijete poveznicu za nastavak i na drugom uređaju.", "later": "Spremi za kasnije", "laterT": "Odgovori su spremljeni na ovom uređaju i ostaju dok upitnik ne pošaljete. Za nastavak na drugom uređaju, ili ako se preglednik obriše, sačuvajte ovu poveznicu:", "copy": "Kopirajte poveznicu", "copied": "Kopirano", "mailme": "Pošaljite je sebi mailom", "mailsub": "Norma Studio – nastavak upitnika", "close": "Zatvori", "addnote": "+ Napomena", "pin": "Primjeri na Pinterestu", "notepl": "Napomena uz ovo pitanje", "notelabel": "Napomena", "loaded": "Učitani su Vaši spremljeni odgovori. Nastavite gdje ste stali."};
 const SECTIONS = [
 {
 "t": "Vaši podaci",
@@ -690,8 +700,11 @@ function field(f){
   if(f.t === 'area') inp = `<textarea id="${id}" data-k="${f.k}">${esc(v)}</textarea>`;
   else if(choice){
     const cur = multi ? (Array.isArray(v) ? v : []) : v;
-    inp = `<div class="opts" role="${multi ? 'group' : 'radiogroup'}" aria-labelledby="${id}">` + f.o.map(o => { const on = multi ? cur.includes(o) : cur === o;
-      return `<label class="opt${on ? ' on' : ''}"><input type="${multi ? 'checkbox' : 'radio'}" name="${f.k}" value="${esc(o)}" data-k="${f.k}" ${on ? 'checked' : ''}><span>${esc(o)}</span></label>`; }).join('') + '</div>';
+    inp = `<div class="opts" role="${multi ? 'group' : 'radiogroup'}" aria-labelledby="${id}">` + f.o.map((o, i) => { const on = multi ? cur.includes(o) : cur === o;
+      const lb = `<label class="opt${on ? ' on' : ''}"><input type="${multi ? 'checkbox' : 'radio'}" name="${f.k}" value="${esc(o)}" data-k="${f.k}" ${on ? 'checked' : ''}><span>${esc(o)}</span></label>`;
+      const im = f.img && f.img[i], pn = f.pin && f.pin[i];
+      if(!im && !pn) return lb;
+      return `<div class="kart${im ? (f.pola ? ' sa pola' : ' sa') : ''}">${im ? `<div class="tri">${(Array.isArray(im) ? im : [im]).map(u => `<img src="${esc(u)}" alt="${esc(o)}" loading="lazy">`).join('')}</div>` : ''}${lb}${pn ? `<a class="pin" href="${esc(pn)}" target="_blank" rel="noopener">${esc(U.pin)} ↗</a>` : ''}</div>`; }).join('') + '</div>';
   } else inp = `<input type="${f.t === 'tel' ? 'tel' : f.t === 'mail' ? 'email' : 'text'}" id="${id}" data-k="${f.k}" value="${esc(v)}"${f.t === 'mail' ? ' autocomplete="email"' : f.t === 'tel' ? ' autocomplete="tel"' : ''}>`;
   const bezNap = f.t === 'area' || ['ime', 'tel', 'mail', 'komun'].includes(f.k), n = data[f.k + '__n'];
   const nap = bezNap ? '' : (n ? '' : `<button type="button" class="dod" data-dod="${f.k}">${esc(U.addnote)}</button>`)

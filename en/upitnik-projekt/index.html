@@ -49,6 +49,16 @@ input:focus,textarea:focus{border-color:var(--tinta)}
 .opt input{margin:0;accent-color:var(--tinta)}
 .opt.on{border-color:var(--tinta);background:var(--tinta);color:var(--papir)}
 .opt.on input{accent-color:var(--luk)}
+.kart{display:flex;flex-direction:column;gap:4px}
+.kart.sa{flex:1 1 100%}
+.tri{display:flex;gap:3px}
+.kart img{flex:1 1 0;min-width:0;width:100%;height:200px;object-fit:cover;display:block}
+.kart.pola{flex:1 1 calc(50% - 4px)}
+.kart.pola img{height:150px}
+.izvor{font-size:12px;opacity:.6;margin-top:6px}
+.kart.sa .opt{width:100%}
+.pin{font-size:13px;color:var(--tinta);opacity:.7;padding-left:2px}
+.pin:hover{opacity:1}
 .nav{position:fixed;left:0;right:0;bottom:0;background:var(--bijelo);border-top:1px solid var(--crta);padding:11px 0;z-index:20}
 .navin{display:flex;gap:10px;align-items:center;justify-content:space-between}
 button{font:500 15px var(--font);padding:12px 22px;cursor:pointer;border:1px solid transparent;border-radius:0}
@@ -96,7 +106,7 @@ footer{padding:18px 0 26px;color:var(--siva);font-size:13px}
 const ACCESS_KEY = "ea00d9db-1da0-4b4d-9f1c-f055ccf46ee9";
 const SEND_TO = "jerko@normaarch.com";
 const KEY = "norma_upitnik_projekt_v1_en";
-const U = {"step": "Step %1 of %2", "saved": "Saved on this device", "next": "Next", "back": "Back", "review": "Review answers", "start": "Start", "cont": "Continue where you left off", "reset": "Start over", "reset2": "Delete all answers? Click once more", "required": "This field is required.", "answered": "%1 of %2 questions answered. Check and send.", "consent": "I confirm the information is correct. If anything changes, I will let you know in writing.", "needconsent": "Tick the box below the review, then send.", "send": "Send questionnaire", "sending": "Sending…", "dl": "Download a copy", "backq": "Back to questions", "when": "Filled in:", "file": "Questionnaire", "failed": "Sending failed. Click “Download a copy” and email the file to %1, or call us.", "sent": "Questionnaire sent", "sent2": "Thank you. We will review your answers and get back to you with a quote.", "sent3": "If you have documents, drawings, photos or images you like, send them to %1.", "intro1": "Based on your answers we prepare a quote with price and timeline. There is no obligation.", "intro2": "It takes about 10 minutes. Most questions are a single click, and you can add a note to any of them. Where you are unsure, skip it or choose “Your suggestion”. Answers are saved on this device, so you can stop and continue later; “Save for later” gives you a link to continue on another device.", "later": "Save for later", "laterT": "Your answers are saved on this device until you send the questionnaire. To continue on another device, or if the browser is cleared, keep this link:", "copy": "Copy link", "copied": "Copied", "mailme": "Email it to yourself", "mailsub": "Norma Studio – continue questionnaire", "close": "Close", "addnote": "+ Note", "notepl": "Note on this question", "notelabel": "Note", "loaded": "Your saved answers are loaded. Continue where you left off."};
+const U = {"step": "Step %1 of %2", "saved": "Saved on this device", "next": "Next", "back": "Back", "review": "Review answers", "start": "Start", "cont": "Continue where you left off", "reset": "Start over", "reset2": "Delete all answers? Click once more", "required": "This field is required.", "answered": "%1 of %2 questions answered. Check and send.", "consent": "I confirm the information is correct. If anything changes, I will let you know in writing.", "needconsent": "Tick the box below the review, then send.", "send": "Send questionnaire", "sending": "Sending…", "dl": "Download a copy", "backq": "Back to questions", "when": "Filled in:", "file": "Questionnaire", "failed": "Sending failed. Click “Download a copy” and email the file to %1, or call us.", "sent": "Questionnaire sent", "sent2": "Thank you. We will review your answers and get back to you with a quote.", "sent3": "If you have documents, drawings, photos or images you like, send them to %1.", "intro1": "Based on your answers we prepare a quote with price and timeline. There is no obligation.", "intro2": "It takes about 10 minutes. Most questions are a single click, and you can add a note to any of them. Where you are unsure, skip it or choose “Your suggestion”. Answers are saved on this device, so you can stop and continue later; “Save for later” gives you a link to continue on another device.", "later": "Save for later", "laterT": "Your answers are saved on this device until you send the questionnaire. To continue on another device, or if the browser is cleared, keep this link:", "copy": "Copy link", "copied": "Copied", "mailme": "Email it to yourself", "mailsub": "Norma Studio – continue questionnaire", "close": "Close", "addnote": "+ Note", "pin": "Examples on Pinterest", "notepl": "Note on this question", "notelabel": "Note", "loaded": "Your saved answers are loaded. Continue where you left off."};
 const SECTIONS = [
 {
 "t": "Your details",
@@ -777,8 +787,11 @@ function field(f){
   if(f.t === 'area') inp = `<textarea id="${id}" data-k="${f.k}">${esc(v)}</textarea>`;
   else if(choice){
     const cur = multi ? (Array.isArray(v) ? v : []) : v;
-    inp = `<div class="opts" role="${multi ? 'group' : 'radiogroup'}" aria-labelledby="${id}">` + f.o.map(o => { const on = multi ? cur.includes(o) : cur === o;
-      return `<label class="opt${on ? ' on' : ''}"><input type="${multi ? 'checkbox' : 'radio'}" name="${f.k}" value="${esc(o)}" data-k="${f.k}" ${on ? 'checked' : ''}><span>${esc(o)}</span></label>`; }).join('') + '</div>';
+    inp = `<div class="opts" role="${multi ? 'group' : 'radiogroup'}" aria-labelledby="${id}">` + f.o.map((o, i) => { const on = multi ? cur.includes(o) : cur === o;
+      const lb = `<label class="opt${on ? ' on' : ''}"><input type="${multi ? 'checkbox' : 'radio'}" name="${f.k}" value="${esc(o)}" data-k="${f.k}" ${on ? 'checked' : ''}><span>${esc(o)}</span></label>`;
+      const im = f.img && f.img[i], pn = f.pin && f.pin[i];
+      if(!im && !pn) return lb;
+      return `<div class="kart${im ? (f.pola ? ' sa pola' : ' sa') : ''}">${im ? `<div class="tri">${(Array.isArray(im) ? im : [im]).map(u => `<img src="${esc(u)}" alt="${esc(o)}" loading="lazy">`).join('')}</div>` : ''}${lb}${pn ? `<a class="pin" href="${esc(pn)}" target="_blank" rel="noopener">${esc(U.pin)} ↗</a>` : ''}</div>`; }).join('') + '</div>';
   } else inp = `<input type="${f.t === 'tel' ? 'tel' : f.t === 'mail' ? 'email' : 'text'}" id="${id}" data-k="${f.k}" value="${esc(v)}"${f.t === 'mail' ? ' autocomplete="email"' : f.t === 'tel' ? ' autocomplete="tel"' : ''}>`;
   const bezNap = f.t === 'area' || ['ime', 'tel', 'mail', 'komun'].includes(f.k), n = data[f.k + '__n'];
   const nap = bezNap ? '' : (n ? '' : `<button type="button" class="dod" data-dod="${f.k}">${esc(U.addnote)}</button>`)

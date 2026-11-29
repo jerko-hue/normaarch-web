@@ -18,7 +18,7 @@ body{background:var(--papir);color:var(--tinta);font:400 16px/1.55 var(--font);-
 .wrap{max-width:820px;margin:0 auto;padding:0 18px}
 :focus-visible{outline:2px solid var(--luk);outline-offset:2px}
 header{background:var(--tinta);color:var(--papir);position:sticky;top:0;z-index:20}
-.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px}
 .marka{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
 .marka svg{width:28px;height:28px;color:var(--luk)}
 .marka span{font-weight:700;font-stretch:118%;letter-spacing:.06em;font-size:15px}
@@ -54,7 +54,8 @@ input:focus,textarea:focus{border-color:var(--tinta)}
 .tri{display:flex;gap:3px}
 .kart img{flex:1 1 0;min-width:0;width:100%;height:200px;object-fit:cover;display:block}
 .kart.pola{flex:1 1 calc(50% - 4px)}
-.kart.pola img{height:150px}
+.kart.pola img{height:auto;aspect-ratio:10/7}
+.kart.usp img{aspect-ratio:4/5}
 .izvor{font-size:12px;opacity:.6;margin-top:6px}
 .kart.sa .opt{width:100%}
 .pin{font-size:13px;color:var(--tinta);opacity:.7;padding-left:2px}
@@ -106,7 +107,7 @@ footer{padding:18px 0 26px;color:var(--siva);font-size:13px}
 const ACCESS_KEY = "ea00d9db-1da0-4b4d-9f1c-f055ccf46ee9";
 const SEND_TO = "jerko@normaarch.com";
 const KEY = "norma_upitnik_interijer_v1_en";
-const U = {"step": "Step %1 of %2", "saved": "Saved on this device", "next": "Next", "back": "Back", "review": "Review answers", "start": "Start", "cont": "Continue where you left off", "reset": "Start over", "reset2": "Delete all answers? Click once more", "required": "This field is required.", "answered": "%1 of %2 questions answered. Check and send.", "consent": "I confirm the information is correct. If anything changes, I will let you know in writing.", "needconsent": "Tick the box below the review, then send.", "send": "Send questionnaire", "sending": "Sending…", "dl": "Download a copy", "backq": "Back to questions", "when": "Filled in:", "file": "Questionnaire", "failed": "Sending failed. Click “Download a copy” and email the file to %1, or call us.", "sent": "Questionnaire sent", "sent2": "Thank you. We will review your answers and get back to you with a quote.", "sent3": "If you have documents, drawings, photos or images you like, send them to %1.", "intro1": "Based on your answers we prepare a quote with price and timeline. There is no obligation.", "intro2": "It takes about 10 minutes. Most questions are a single click, and you can add a note to any of them. Where you are unsure, skip it or choose “Your suggestion”. Answers are saved on this device, so you can stop and continue later; “Save for later” gives you a link to continue on another device.", "later": "Save for later", "laterT": "Your answers are saved on this device until you send the questionnaire. To continue on another device, or if the browser is cleared, keep this link:", "copy": "Copy link", "copied": "Copied", "mailme": "Email it to yourself", "mailsub": "Norma Studio – continue questionnaire", "close": "Close", "addnote": "+ Note", "pin": "Examples on Pinterest", "notepl": "Note on this question", "notelabel": "Note", "loaded": "Your saved answers are loaded. Continue where you left off."};
+const U = {"step": "Step %1 of %2", "saved": "Saved on this device", "next": "Next", "back": "Back", "review": "Review answers", "start": "Start", "cont": "Continue where you left off", "reset": "Start over", "reset2": "Delete all answers? Click once more", "required": "This field is required.", "answered": "%1 of %2 questions answered. Check and send.", "consent": "I confirm the information is correct. If anything changes, I will let you know in writing.", "needconsent": "Tick the box below the review, then send.", "send": "Send questionnaire", "sending": "Sending…", "dl": "Download a copy", "backq": "Back to questions", "when": "Filled in:", "file": "Questionnaire", "failed": "Sending failed. Click “Download a copy” and email the file to %1, or call us.", "sent": "Questionnaire sent", "sent2": "Thank you. We will review your answers and get back to you with a quote.", "sent3": "If you have documents, drawings, photos or images you like, send them to %1.", "intro1": "Based on your answers we prepare a quote with price and timeline. There is no obligation.", "intro2": "It takes about 15 minutes. Most questions are a single click, and you can add a note to any of them. Where you are unsure, skip it or choose “Your suggestion”. Answers are saved on this device, so you can stop and continue later; “Save for later” gives you a link to continue on another device.", "later": "Save for later", "laterT": "Your answers are saved on this device until you send the questionnaire. To continue on another device, or if the browser is cleared, keep this link:", "copy": "Copy link", "copied": "Copied", "mailme": "Email it to yourself", "mailsub": "Norma Studio – continue questionnaire", "close": "Close", "addnote": "+ Note", "pin": "Examples on Pinterest", "notepl": "Note on this question", "notelabel": "Note", "loaded": "Your saved answers are loaded. Continue where you left off."};
 const SECTIONS = [
 {
 "t": "Your details",
@@ -265,6 +266,12 @@ const SECTIONS = [
 "d": "So the space fits you.",
 "f": [
 {
+"k": "odluka",
+"l": "Who makes the final decision?",
+"t": "txt",
+"h": "E.g. both together or one person."
+},
+{
 "k": "ukucani",
 "l": "Who will use the space?",
 "t": "txt",
@@ -356,6 +363,155 @@ const SECTIONS = [
 ]
 },
 {
+"k": "smeta",
+"l": "What bothers you most in your current home?",
+"t": "many",
+"o": [
+"Too little storage",
+"Too little daylight",
+"Noise",
+"Small kitchen",
+"Small bathroom",
+"No quiet or privacy",
+"Dated look",
+"Nothing in particular"
+],
+"if": {
+"k": "vrsta",
+"in": [
+"Apartment",
+"House",
+"Holiday rental"
+]
+}
+},
+{
+"k": "gosti_broj",
+"l": "How many guests do you usually have at once?",
+"t": "one",
+"o": [
+"Up to 4",
+"5–8",
+"9–12",
+"More than 12"
+],
+"if": {
+"k": "vrsta",
+"in": [
+"Apartment",
+"House",
+"Holiday rental"
+]
+}
+},
+{
+"k": "gosti_noc",
+"l": "Do guests stay overnight?",
+"t": "one",
+"o": [
+"Often",
+"Sometimes",
+"No"
+],
+"if": {
+"k": "vrsta",
+"in": [
+"Apartment",
+"House",
+"Holiday rental"
+]
+}
+},
+{
+"k": "hobiji",
+"l": "Which hobbies or equipment need a place?",
+"t": "many",
+"o": [
+"Musical instrument",
+"Sports equipment",
+"Home workouts",
+"Books",
+"Collection",
+"Wine",
+"Computer and gaming",
+"None of these"
+],
+"if": {
+"k": "vrsta",
+"in": [
+"Apartment",
+"House",
+"Holiday rental"
+]
+}
+},
+{
+"k": "mjesto_za",
+"l": "What has no proper place now?",
+"t": "many",
+"o": [
+"Vacuum cleaner and cleaning products",
+"Suitcases",
+"Holiday decorations",
+"Shoes and jackets",
+"Seasonal clothes",
+"Toys",
+"Pet supplies",
+"Everything has a place"
+],
+"if": {
+"k": "vrsta",
+"in": [
+"Apartment",
+"House",
+"Holiday rental"
+]
+}
+},
+{
+"k": "promjene",
+"l": "What might change in the next 5 years?",
+"t": "many",
+"o": [
+"More children",
+"Children moving out",
+"Parents living with us",
+"More work from home",
+"A pet",
+"Nothing in particular",
+"Not sure"
+],
+"h": "So the space still works later. You may skip this question.",
+"if": {
+"k": "vrsta",
+"in": [
+"Apartment",
+"House",
+"Holiday rental"
+]
+}
+},
+{
+"k": "tisina",
+"l": "Where is quiet especially important?",
+"t": "many",
+"o": [
+"Bedroom",
+"Children's room",
+"Study",
+"Living room",
+"Nowhere in particular"
+],
+"if": {
+"k": "vrsta",
+"in": [
+"Apartment",
+"House",
+"Holiday rental"
+]
+}
+},
+{
 "k": "posao",
 "l": "How does your business work?",
 "t": "area",
@@ -375,6 +531,158 @@ const SECTIONS = [
 "t": "Style and mood",
 "d": "",
 "f": [
+{
+"k": "osjecaj",
+"l": "How do you want to feel when you walk in?",
+"t": "many",
+"o": [
+"Calm and relaxed",
+"Warm and homely",
+"Like in a hotel",
+"Fresh and airy",
+"Formal",
+"Playful",
+"Your suggestion"
+]
+},
+{
+"k": "osjecaj_mjesto",
+"l": "Which place reminds you of that feeling?",
+"t": "txt",
+"h": "E.g. a hotel, restaurant or someone’s home. What did you like there?"
+},
+{
+"k": "sl_boravak",
+"l": "Living rooms you like",
+"t": "many",
+"o": [
+"White walls and warm wood floor",
+"Cream tones and rounded furniture",
+"Grey tones and a low sofa",
+"Grey wall, light sofa and wooden table",
+"Wall mouldings and a dark floor",
+"Coloured wall, dark wood and large artwork",
+"None of these"
+],
+"img": [
+"https://images.unsplash.com/photo-1649083048269-8bfb755e7b87?w=600&h=420&fit=crop&q=70&auto=format",
+"https://images.unsplash.com/photo-1705326701287-346fc37a2c86?w=600&h=420&fit=crop&q=70&auto=format",
+"https://images.unsplash.com/photo-1724582586529-62622e50c0b3?w=600&h=420&fit=crop&q=70&auto=format",
+"https://images.unsplash.com/photo-1758957701419-2c6e266f7988?w=600&h=420&fit=crop&q=70&auto=format",
+"https://images.unsplash.com/photo-1648881806148-e5c51179c826?w=600&h=420&fit=crop&q=70&auto=format",
+"https://images.unsplash.com/photo-1646987916641-1f3c8992daa2?w=600&h=420&fit=crop&q=70&auto=format",
+""
+],
+"pola": 1,
+"if": {
+"k": "vrsta",
+"in": [
+"Apartment",
+"House",
+"Holiday rental"
+]
+}
+},
+{
+"k": "sl_kuhinja",
+"l": "Kitchens you like",
+"t": "many",
+"o": [
+"Marble island with a diagonal cut",
+"Full-height stone and hidden lighting",
+"Warm wood, greige stone and a wine niche",
+"Black ribbed panelling, wood and a light line",
+"Large grey stone island and dark fronts",
+"Black wood and a dark stone island",
+"White kitchen, large island and gold details",
+"Full-height beige fronts and a rounded island",
+"None of these"
+],
+"img": [
+"https://images.unsplash.com/photo-1785535573585-8f962fa3cda5?w=600&h=420&fit=crop&q=70&auto=format",
+"https://images.unsplash.com/photo-1758448755927-e5c5ae14790c?w=600&h=420&fit=crop&q=70&auto=format&crop=focalpoint&fp-x=.56&fp-y=.5&fp-z=1.08",
+"https://images.unsplash.com/photo-1783841193339-9a2ec13b4118?w=600&h=420&fit=crop&q=70&auto=format",
+"https://images.unsplash.com/photo-1632583824020-937ae9564495?w=600&h=420&fit=crop&q=70&auto=format",
+"https://images.unsplash.com/photo-1760072513457-651955c7074d?w=600&h=420&fit=crop&q=70&auto=format",
+"https://images.unsplash.com/photo-1787143570370-25ff752b305e?w=600&h=420&fit=crop&q=70&auto=format",
+"https://images.unsplash.com/photo-1683629357935-f3f4777ddf41?w=600&h=420&fit=crop&q=70&auto=format",
+"https://images.unsplash.com/photo-1792541495263-a969dbb80773?w=600&h=420&fit=crop&q=70&auto=format",
+""
+],
+"pola": 1,
+"if": {
+"k": "vrsta",
+"in": [
+"Apartment",
+"House",
+"Holiday rental"
+]
+}
+},
+{
+"k": "sl_spavaca",
+"l": "Bedrooms you like",
+"t": "many",
+"o": [
+"Cream and light tones",
+"Light wood, wallpaper and a woven lamp",
+"Wooden arch and hidden lighting",
+"Warm wood, grey wall and open shelves",
+"Wooden headboard and a dark wall",
+"Black walls and grey fabrics",
+"None of these"
+],
+"img": [
+"https://images.unsplash.com/photo-1613685703237-6628de38ddb7?w=600&h=420&fit=crop&q=70&auto=format",
+"https://images.unsplash.com/photo-1631048501851-4aa85ffc3be8?w=600&h=420&fit=crop&q=70&auto=format",
+"https://images.unsplash.com/photo-1750420556288-d0e32a6f517b?w=600&h=420&fit=crop&q=70&auto=format",
+"https://images.unsplash.com/photo-1757344454333-cc666252e596?w=600&h=420&fit=crop&q=70&auto=format",
+"https://images.unsplash.com/photo-1696762932825-2737db830bbe?w=600&h=420&fit=crop&q=70&auto=format",
+"https://images.unsplash.com/photo-1644057501622-dfa7dd26dbfb?w=600&h=420&fit=crop&q=70&auto=format",
+""
+],
+"pola": 1,
+"if": {
+"k": "vrsta",
+"in": [
+"Apartment",
+"House",
+"Holiday rental"
+]
+}
+},
+{
+"k": "sl_kupaonica",
+"l": "Bathrooms you like",
+"t": "many",
+"o": [
+"Light fronts and two basins",
+"Coloured wall, wood and black taps",
+"Light veined walls and a dark accent",
+"Freestanding bath and dark wood",
+"Dark striped wall and hidden lighting",
+"Patterned floor and warm tones",
+"None of these"
+],
+"img": [
+"https://images.unsplash.com/photo-1600488999585-e4364713b90a?w=600&h=420&fit=crop&q=70&auto=format",
+"https://images.unsplash.com/photo-1595515106969-1ce29566ff1c?w=600&h=420&fit=crop&q=70&auto=format",
+"https://images.unsplash.com/photo-1667550177726-96da7c257853?w=600&h=420&fit=crop&q=70&auto=format",
+"https://images.unsplash.com/photo-1733426107854-ee00a25d72a7?w=600&h=420&fit=crop&q=70&auto=format",
+"https://images.unsplash.com/photo-1742134131017-44d377a611b1?w=600&h=420&fit=crop&q=70&auto=format",
+"https://images.unsplash.com/photo-1776525433347-13ffc965601a?w=600&h=420&fit=crop&q=70&auto=format",
+""
+],
+"pola": 1,
+"if": {
+"k": "vrsta",
+"in": [
+"Apartment",
+"House",
+"Holiday rental"
+]
+}
+},
 {
 "k": "stil",
 "l": "Style you like",
@@ -413,6 +721,62 @@ const SECTIONS = [
 ]
 },
 {
+"k": "parket_boja",
+"l": "Wood floor colour",
+"t": "many",
+"o": [
+"Very light, bleached",
+"Light, sandy",
+"Warm beige",
+"Greige",
+"Warm brown",
+"Darker brown, strong grain",
+"Very dark, almost black",
+"No wood floor",
+"Your suggestion"
+],
+"h": "Tick all you like. Colours differ on screen and in other light, so the final choice is made from a sample.",
+"img": [
+"https://images.unsplash.com/photo-1721613883249-6242e2effbf3?w=600&h=420&fit=crop&q=70&auto=format&crop=focalpoint&fp-x=0.5&fp-y=0.9&fp-z=1.25",
+"https://images.unsplash.com/photo-1723259456644-32cfcfc7278c?w=600&h=420&fit=crop&q=70&auto=format&crop=focalpoint&fp-x=0.5&fp-y=0.9&fp-z=1.25",
+"https://images.unsplash.com/photo-1771371097061-3befd4b71b59?w=600&h=420&fit=crop&q=70&auto=format&crop=focalpoint&fp-x=0.4&fp-y=0.9&fp-z=1.25",
+"https://images.unsplash.com/photo-1721824289734-9b96192fafb0?w=600&h=420&fit=crop&q=70&auto=format&crop=focalpoint&fp-x=0.3&fp-y=0.9&fp-z=1.25",
+"https://images.unsplash.com/photo-1768609239321-1cfe14893e80?w=600&h=420&fit=crop&q=70&auto=format&crop=focalpoint&fp-x=0.4&fp-y=0.9&fp-z=1.25",
+"https://images.unsplash.com/photo-1722942117261-ec876f53cc5b?w=600&h=420&fit=crop&q=70&auto=format&crop=focalpoint&fp-x=0.4&fp-y=0.5&fp-z=1",
+"",
+"",
+""
+],
+"pola": 1
+},
+{
+"k": "parket_slaganje",
+"l": "Wood floor pattern",
+"t": "many",
+"o": [
+"Straight, wide planks",
+"Straight, narrower planks",
+"Herringbone, wider blocks",
+"Herringbone, narrower blocks",
+"Chevron, wider blocks",
+"Chevron, narrower blocks",
+"No wood floor",
+"Your suggestion"
+],
+"h": "Choose the pattern here and the colour above. Every pattern can be made in different colours. Herringbone blocks overlap in steps; chevron blocks meet in a point.",
+"img": [
+"https://images.unsplash.com/photo-1628744876525-f2678d8af47f?w=600&h=420&fit=crop&q=70&auto=format&crop=focalpoint&fp-x=0&fp-y=1&fp-z=1.5",
+"https://images.unsplash.com/photo-1721613884207-6a024db6d41e?w=600&h=420&fit=crop&q=70&auto=format&crop=focalpoint&fp-x=0.5&fp-y=0.85&fp-z=1.5",
+"https://images.unsplash.com/photo-1722247479012-058f3090e59b?w=600&h=420&fit=crop&q=70&auto=format&crop=focalpoint&fp-x=0.5&fp-y=0.85&fp-z=1.35",
+"https://images.unsplash.com/photo-1721614666806-e8c48ff335ca?w=600&h=420&fit=crop&q=70&auto=format&crop=focalpoint&fp-x=0.35&fp-y=0.9&fp-z=1.5",
+"https://images.unsplash.com/photo-1769736436809-eab3de70b175?w=600&h=420&fit=crop&q=70&auto=format&crop=focalpoint&fp-x=0.35&fp-y=0.9&fp-z=1.15",
+"https://images.unsplash.com/photo-1781370764345-89b32df4705a?w=600&h=420&fit=crop&q=70&auto=format&crop=focalpoint&fp-x=0.5&fp-y=1&fp-z=1.25",
+"",
+""
+],
+"pola": 1
+},
+{
 "k": "materijali",
 "l": "Materials you like",
 "t": "many",
@@ -432,8 +796,37 @@ const SECTIONS = [
 "h": "Links from Instagram or Pinterest, or a description."
 },
 {
+"k": "nezelim",
+"l": "What do you definitely not want?",
+"t": "many",
+"o": [
+"White everywhere",
+"Grey",
+"Dark walls",
+"Bold colours",
+"Glossy surfaces",
+"Gold details",
+"Black details",
+"Strong stone veining",
+"Exposed concrete",
+"Patterns and wallpaper",
+"None of these"
+]
+},
+{
+"k": "odrzavanje",
+"l": "How much upkeep are you happy with?",
+"t": "one",
+"o": [
+"As little as possible: everything must be durable",
+"Moderate",
+"Not a problem if it looks good"
+],
+"h": "E.g. natural stone and light fabrics need more care."
+},
+{
 "k": "nesvida",
-"l": "What do you dislike?",
+"l": "Anything else you dislike?",
 "t": "area"
 }
 ]
@@ -471,6 +864,68 @@ const SECTIONS = [
 "No",
 "Your suggestion"
 ]
+},
+{
+"k": "hladnjak",
+"l": "Fridge",
+"t": "one",
+"o": [
+"Built-in",
+"Freestanding",
+"Large, double-door",
+"Your suggestion"
+],
+"if": {
+"k": "vrsta",
+"in": [
+"Apartment",
+"House",
+"Holiday rental"
+]
+}
+},
+{
+"k": "ploca",
+"l": "What do you keep on the worktop?",
+"t": "many",
+"o": [
+"Coffee machine",
+"Kettle",
+"Toaster",
+"Air fryer",
+"Food processor",
+"Microwave",
+"Nothing, all hidden"
+],
+"if": {
+"k": "vrsta",
+"in": [
+"Apartment",
+"House",
+"Holiday rental"
+]
+}
+},
+{
+"k": "rublje",
+"l": "Washing, drying and ironing",
+"t": "many",
+"o": [
+"Separate laundry room",
+"Washer in the bathroom",
+"Washer in the kitchen or pantry",
+"Dryer needed too",
+"Ironing space needed",
+"Your suggestion"
+],
+"if": {
+"k": "vrsta",
+"in": [
+"Apartment",
+"House",
+"Holiday rental"
+]
+}
 },
 {
 "k": "tus",
@@ -597,6 +1052,19 @@ const SECTIONS = [
 ]
 },
 {
+"k": "paljenje",
+"l": "How would you like to control the lights?",
+"t": "many",
+"o": [
+"Standard switches",
+"Same light from several places",
+"Dimming",
+"Motion sensor in the hall",
+"By phone or voice",
+"Your suggestion"
+]
+},
+{
 "k": "svjetlo",
 "l": "Light",
 "t": "one",
@@ -617,6 +1085,36 @@ const SECTIONS = [
 "l": "Approximate budget for works and furnishing (BAM)",
 "t": "txt",
 "h": "Helps us suggest materials and furniture. “Not sure” is fine."
+},
+{
+"k": "ulozi",
+"l": "Where do you not want to save?",
+"t": "many",
+"o": [
+"Kitchen",
+"Appliances",
+"Bathrooms",
+"Floors",
+"Bespoke furniture",
+"Sofa and bed",
+"Lighting",
+"Your suggestion"
+]
+},
+{
+"k": "stedi",
+"l": "Where can it be simpler?",
+"t": "many",
+"o": [
+"Kitchen",
+"Appliances",
+"Bathrooms",
+"Floors",
+"Bespoke furniture",
+"Sofa and bed",
+"Lighting",
+"Your suggestion"
+]
 },
 {
 "k": "rok",
@@ -704,7 +1202,7 @@ function field(f){
       const lb = `<label class="opt${on ? ' on' : ''}"><input type="${multi ? 'checkbox' : 'radio'}" name="${f.k}" value="${esc(o)}" data-k="${f.k}" ${on ? 'checked' : ''}><span>${esc(o)}</span></label>`;
       const im = f.img && f.img[i], pn = f.pin && f.pin[i];
       if(!im && !pn) return lb;
-      return `<div class="kart${im ? (f.pola ? ' sa pola' : ' sa') : ''}">${im ? `<div class="tri">${(Array.isArray(im) ? im : [im]).map(u => `<img src="${esc(u)}" alt="${esc(o)}" loading="lazy">`).join('')}</div>` : ''}${lb}${pn ? `<a class="pin" href="${esc(pn)}" target="_blank" rel="noopener">${esc(U.pin)} ↗</a>` : ''}</div>`; }).join('') + '</div>';
+      return `<div class="kart${im ? ((f.pola ? ' sa pola' : ' sa') + (f.usp ? ' usp' : '')) : ''}">${im ? `<div class="tri">${(Array.isArray(im) ? im : [im]).map(u => `<img src="${esc(u)}" alt="${esc(o)}" loading="lazy">`).join('')}</div>` : ''}${lb}${pn ? `<a class="pin" href="${esc(pn)}" target="_blank" rel="noopener">${esc(U.pin)} ↗</a>` : ''}</div>`; }).join('') + '</div>';
   } else inp = `<input type="${f.t === 'tel' ? 'tel' : f.t === 'mail' ? 'email' : 'text'}" id="${id}" data-k="${f.k}" value="${esc(v)}"${f.t === 'mail' ? ' autocomplete="email"' : f.t === 'tel' ? ' autocomplete="tel"' : ''}>`;
   const bezNap = f.t === 'area' || ['ime', 'tel', 'mail', 'komun'].includes(f.k), n = data[f.k + '__n'];
   const nap = bezNap ? '' : (n ? '' : `<button type="button" class="dod" data-dod="${f.k}">${esc(U.addnote)}</button>`)
